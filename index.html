@@ -191,7 +191,7 @@
   /* project */
   .project {
     display: grid;
-    grid-template-columns: 10.5rem 1fr;
+    grid-template-columns: 12rem 1fr;
     gap: 1.25rem;
     align-items: start;
   }
@@ -206,6 +206,16 @@
   .project .stats { color: var(--muted); }
   .project .read { display: inline-block; margin-top: 0.75rem; }
   .project .credit { color: var(--muted); font-size: 0.8125rem; margin-top: 0.25rem; }
+
+  .project + .project { margin-top: 2.5rem; }
+  .more { margin-top: 0.75rem; }
+  .more summary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0; color: var(--muted); font-size: 0.875rem;
+  }
+  .more summary:hover { color: var(--ink); }
+  .more summary .toggle { font-size: 1rem; line-height: 1; }
+  .more .stats { margin-top: 0.375rem; }
 
   footer { margin-top: 4rem; color: var(--muted); font-size: 0.8125rem; }
 
@@ -344,6 +354,19 @@
         <p class="stats">200+ attendees, 35k+ instagram views.</p>
         <a class="read" href="https://huntnewsnu.com/88480/city/metro/boston-opens-doors-to-the-ultimate-performer-with-performative-person-contest/" target="_blank" rel="noopener">read the huntington news story</a>
         <p class="credit">photo: <a href="https://www.linkedin.com/in/linh-tran-60111b1a3/" target="_blank" rel="noopener">jenny tran</a> / <a href="https://huntnewsnu.com/" target="_blank" rel="noopener">the huntington news</a></p>
+      </div>
+    </div>
+    <div class="project">
+      <img src="images/movie-predictor-cover.jpg" alt="rows of empty red theater seats on either side of a lit aisle.">
+      <div>
+        <h3>movie financial success predictor <span class="year">2026</span></h3>
+        <p>solo project. predicted box-office outcomes for 3,226 movies from budget, runtime and genre, using knn, logistic and linear regression in python.</p>
+        <details class="more">
+          <summary>more info <span class="toggle" aria-hidden="true">+</span></summary>
+          <p class="stats">linear regression explained about 58% of revenue (r² = 0.577).</p>
+          <p class="stats">caught a class-imbalance flaw: logistic regression hit 75.7% accuracy but never called a flop (f1 0.00), so i picked knn instead (f1 0.18).</p>
+        </details>
+        <p class="credit">photo: felix mooneeram / unsplash</p>
       </div>
     </div>
   </section>
