@@ -51,6 +51,12 @@
   /* waveform behind the header */
   #wave { position: absolute; top: 0; left: 0; pointer-events: none; z-index: 0; }
 
+  /* quiet background waveforms that fade in once you scroll past the header */
+  #ambient {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0; opacity: 0;
+  }
+
   /* intro */
   .avatar {
     position: relative;
@@ -176,6 +182,7 @@
 </head>
 <body>
 <canvas id="wave" aria-hidden="true"></canvas>
+<canvas id="ambient" aria-hidden="true"></canvas>
 <main>
 
   <header>
@@ -275,7 +282,7 @@
     </ul>
   </section>
 
-  <footer>alastaire balin, 2026</footer>
+  <footer>alastaire balin, 2027</footer>
 
 </main>
 <script>
@@ -400,6 +407,86 @@
 
   readColors(); size(); start();
   document.fonts && document.fonts.ready.then(() => { size(); if (still.matches) draw(4000); });
+})();
+</script>
+<script>
+(() => {
+  const canvas = document.getElementById('ambient');
+  const ctx = canvas.getContext('2d');
+  const header = document.querySelector('header');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const cs = getComputedStyle(document.documentElement);
+  const accent = cs.getPropertyValue('--accent').trim();
+  const muted = cs.getPropertyValue('--muted').trim();
+  let W = 0, H = 0, raf = null, visible = 0;
+
+  // faint lines at different angles, each bending, rippling and slowly turning on its own
+  const waves = [
+    { cx: 0.30, cy: 0.28, angle: -0.35, bend: 80,  amp: 22, k: [14, 37], speed: [0.00035, -0.0006], alpha: 0.16, color: muted,  phase: 0 },
+    { cx: 0.62, cy: 0.60, angle: 0.28,  bend: 120, amp: 30, k: [11, 29], speed: [-0.0003, 0.0005],  alpha: 0.26, color: accent, phase: 2 },
+    { cx: 0.78, cy: 0.86, angle: -0.12, bend: 60,  amp: 18, k: [17, 43], speed: [0.0004, -0.0007],  alpha: 0.13, color: muted,  phase: 4 },
+    { cx: 0.10, cy: 0.55, angle: 1.25,  bend: 90,  amp: 16, k: [13, 31], speed: [-0.00045, 0.0006], alpha: 0.10, color: muted,  phase: 5.5 }
+  ];
+
+  function size() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    const L = Math.hypot(W, H) * 1.3;            // long enough to cross the screen at any angle
+    const scale = Math.min(1, W / 900);           // calmer shapes on small screens
+    for (const w of waves) {
+      const ang = w.angle + 0.08 * Math.sin(t * 0.0001 + w.phase);          // slow turn
+      const cx = W * (w.cx + 0.04 * Math.sin(t * 0.00007 + w.phase));        // slow drift
+      const cy = H * (w.cy + 0.03 * Math.cos(t * 0.00006 + w.phase));
+      const dx = Math.cos(ang), dy = Math.sin(ang);   // along the line
+      const nx = -dy, ny = dx;                          // across the line
+      const breathe = 0.8 + 0.2 * Math.sin(t * 0.0004 + w.phase);
+      ctx.beginPath();
+      ctx.strokeStyle = w.color;
+      ctx.globalAlpha = w.alpha;
+      ctx.lineWidth = 1.25;
+      const N = 240;
+      for (let i = 0; i <= N; i++) {
+        const u = i / N;
+        const along = (u - 0.5) * L;
+        const bend = w.bend * scale * Math.sin(Math.PI * u * 1.6 + t * 0.0002 + w.phase);
+        const ripple = w.amp * scale * breathe * (0.65 * Math.sin(u * w.k[0] + t * w.speed[0] + w.phase)
+                                                + 0.35 * Math.sin(u * w.k[1] + t * w.speed[1] + w.phase * 1.7));
+        const off = bend + ripple;
+        const x = cx + along * dx + off * nx;
+        const y = cy + along * dy + off * ny;
+        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function fade() {
+    const start = header.offsetTop + header.offsetHeight * 0.6;
+    visible = Math.max(0, Math.min(1, (window.scrollY - start) / 350));
+    canvas.style.opacity = visible;
+    if (still.matches) draw(0);
+  }
+
+  function loop(t) {
+    if (visible > 0) draw(t);          // skip the work while it's invisible at the top
+    raf = requestAnimationFrame(loop);
+  }
+
+  size(); fade();
+  window.addEventListener('resize', () => { size(); fade(); });
+  window.addEventListener('scroll', fade, { passive: true });
+  if (!still.matches) raf = requestAnimationFrame(loop);
+  still.addEventListener('change', () => {
+    cancelAnimationFrame(raf);
+    if (still.matches) draw(0); else raf = requestAnimationFrame(loop);
+  });
 })();
 </script>
 </body>
