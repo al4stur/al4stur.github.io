@@ -74,14 +74,14 @@
   .icon {
     color: var(--muted); font-size: 20px; line-height: 1;
     text-decoration: none; display: inline-grid; place-items: center;
-    width: 24px; height: 24px;
+    width: 40px; height: 40px; margin: -8px;   /* 40px tap area, same 24px footprint */
     transition: color .15s ease;
   }
   .icon:hover { color: var(--ink); }
   .resume {
     font-size: 14px; color: var(--muted); text-decoration: none;
     border: 1px solid var(--line); border-radius: 999px;
-    padding: 3px 12px; margin-left: 2px;
+    padding: 6px 14px; margin-left: 2px;
     transition: color .15s ease, border-color .15s ease;
   }
   .resume:hover { color: var(--ink); border-color: var(--muted); }
@@ -159,9 +159,14 @@
   @media (max-width: 480px) {
     main { padding-top: 64px; }
     .row, summary { grid-template-columns: 4.5rem 1fr 1rem; gap: 12px; }
-    .details { padding-left: calc(4.5rem + 12px); }
+    .details { padding-left: 0; }
     .timeline { padding-left: 0; }
     .project { grid-template-columns: 120px 1fr; gap: 16px; }
+  }
+
+  @media (max-width: 400px) {
+    .project { grid-template-columns: 1fr; }
+    .project img { max-width: 240px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
