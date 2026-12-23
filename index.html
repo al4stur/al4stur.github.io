@@ -122,6 +122,19 @@
   }
   .details li { padding: 2px 0; }
 
+  /* timeline inside a dropdown */
+  .timeline {
+    list-style: none;
+    padding: 4px 0 14px calc(5.5rem + 16px);
+  }
+  .timeline li {
+    display: grid; grid-template-columns: 3rem 1fr; gap: 12px;
+    padding: 6px 0;
+  }
+  .timeline li + li { border-top: 1px solid var(--line); }
+  .timeline p { margin: 0; }
+  .timeline .sub { color: var(--muted); font-size: 14px; }
+
   /* project */
   .project {
     display: grid;
@@ -147,6 +160,7 @@
     main { padding-top: 64px; }
     .row, summary { grid-template-columns: 4.5rem 1fr 1rem; gap: 12px; }
     .details { padding-left: calc(4.5rem + 12px); }
+    .timeline { padding-left: 0; }
     .project { grid-template-columns: 120px 1fr; gap: 16px; }
   }
 
@@ -229,6 +243,31 @@
         <p class="credit">photo: <a href="https://www.linkedin.com/in/linh-tran-60111b1a3/" target="_blank" rel="noopener">jenny tran</a> / <a href="https://huntnewsnu.com/" target="_blank" rel="noopener">the huntington news</a></p>
       </div>
     </div>
+  </section>
+
+  <section>
+    <h2>off the clock</h2>
+    <ul class="rows">
+      <li>
+        <details>
+          <summary><span class="when">dj’ing</span><span>2 sets for tastemakers magazine</span><span class="toggle" aria-hidden="true">+</span></summary>
+          <ol class="timeline">
+            <li><span class="when">2026</span><div><p>tastemakers house party</p><p class="sub">100+ people.</p></div></li>
+            <li><span class="when">2026</span><div><p>opened for pearly drops @ afterhours</p><p class="sub">northeastern’s campus venue, about 25 people. <a href="https://www.instagram.com/p/DfnXFndH8iP/" target="_blank" rel="noopener">see the post</a></p></div></li>
+          </ol>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary><span class="when">running</span><span>hyrox nyc + 2 half marathons</span><span class="toggle" aria-hidden="true">+</span></summary>
+          <ol class="timeline">
+            <li><span class="when">2026</span><div><p>hyrox nyc</p><p class="sub">cramped mid-race and got carried to the med tent by race officials. still finished: 2:11:18.</p></div></li>
+            <li><span class="when">2025</span><div><p>cambridge half marathon</p><p class="sub">1:41:18, 7:44/mile. 1,650th of 9,310 finishers.</p></div></li>
+            <li><span class="when">2025</span><div><p>run to remember half marathon</p><p class="sub">1:45:11, 8:01/mile.</p></div></li>
+          </ol>
+        </details>
+      </li>
+    </ul>
   </section>
 
   <footer>alastaire balin, 2026</footer>
