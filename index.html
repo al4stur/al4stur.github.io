@@ -4,33 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>alastaire balin</title>
-<meta name="description" content="alastaire balin, marketing assistant co-op at LabCentral and cs &amp; marketing student at Northeastern University.">
+<meta name="description" content="alastaire balin, marketing assistant co-op at labcentral and cs &amp; marketing student at northeastern university.">
+<meta name="theme-color" content="#121316">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/fontawesome.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/brands.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/regular.min.css">
 <style>
   :root {
-    color-scheme: light;
-    --bg: #ffffff;
-    --ink: #1b1d22;
-    --muted: #6b7079;
-    --line: #e7e8eb;
-    --tile: #f2f3f5;
-    --accent: #3346d3;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      color-scheme: dark;
-      --bg: #121316;
-      --ink: #ececee;
-      --muted: #9a9ea6;
-      --line: #26282d;
-      --tile: #1c1d21;
-      --accent: #8c9bff;
-    }
+    color-scheme: dark;
+    --bg: #121316;
+    --ink: #ececee;
+    --muted: #9a9ea6;
+    --line: #26282d;
+    --tile: #1c1d21;
+    --accent: #8c9bff;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -45,7 +38,8 @@
   }
 
   main {
-    max-width: 560px;
+    position: relative; z-index: 1;
+    max-width: 600px;
     margin: 0 auto;
     padding: 96px 24px 80px;
   }
@@ -54,16 +48,19 @@
   a:hover { text-decoration-color: var(--accent); }
   a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 
+  /* waveform behind the header */
+  #wave { position: absolute; top: 0; left: 0; pointer-events: none; z-index: 0; }
+
   /* intro */
   .avatar {
+    position: relative;
     width: 56px; height: 56px; border-radius: 50%;
     background: var(--tile);
-    display: grid; place-items: center;
-    color: var(--muted); font-weight: 500; font-size: 14px;
+    box-shadow: 0 0 0 6px var(--bg);
     margin-bottom: 28px;
     overflow: hidden;
   }
-  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
   h1 {
     font-size: clamp(2.1rem, 7vw, 2.75rem);
@@ -73,34 +70,45 @@
   }
   .headline { color: var(--muted); margin-top: 8px; }
   .bio { margin-top: 28px; }
-  .links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 24px; }
-
-  /* sections */
-  section { margin-top: 64px; }
-  section.tight { margin-top: 32px; }
-  h2 { font-size: 15px; font-weight: 500; color: var(--muted); margin-bottom: 14px; }
-
-  /* roles: tap or click a row to open it */
-  .rows { list-style: none; }
-  .rows li { border-top: 1px solid var(--line); }
-  .rows li:last-child { border-bottom: 1px solid var(--line); }
-
-  summary {
-    display: grid;
-    grid-template-columns: 5.5rem 1fr auto;
-    gap: 16px;
-    padding: 10px 0;
-    cursor: pointer;
-    list-style: none;
+  .links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 24px; }
+  .icon {
+    color: var(--muted); font-size: 20px; line-height: 1;
+    text-decoration: none; display: inline-grid; place-items: center;
+    width: 24px; height: 24px;
+    transition: color .15s ease;
   }
+  .icon:hover { color: var(--ink); }
+  .resume {
+    font-size: 14px; color: var(--muted); text-decoration: none;
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 3px 12px; margin-left: 2px;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .resume:hover { color: var(--ink); border-color: var(--muted); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* sections, divided by a thin rule */
+  section {
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+  }
+  h2 { font-size: 16px; font-weight: 500; margin-bottom: 14px; }
+
+  /* rows: year on the left, role on the right */
+  .rows { list-style: none; }
+  .row, summary {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr 1rem;
+    gap: 16px;
+    padding: 6px 0;
+  }
+  summary { cursor: pointer; list-style: none; }
   summary::-webkit-details-marker { display: none; }
   .when { color: var(--muted); font-variant-numeric: tabular-nums; }
-  .dot {
-    display: inline-block; width: 7px; height: 7px; border-radius: 50%;
-    background: var(--accent); vertical-align: middle; margin-top: -2px;
-  }
+  .note { color: var(--muted); }
   .toggle {
-    color: var(--muted);
+    color: var(--muted); text-align: right;
     font-size: 18px; line-height: 1.35;
     transition: transform .2s ease, color .2s ease;
   }
@@ -109,10 +117,10 @@
 
   .details {
     list-style: none;
-    padding: 0 0 14px calc(5.5rem + 16px);
+    padding: 2px 0 12px calc(5.5rem + 16px);
     color: var(--muted);
   }
-  .details li { border: 0; padding: 2px 0; }
+  .details li { padding: 2px 0; }
 
   /* project */
   .project {
@@ -127,27 +135,17 @@
     background: var(--tile);
   }
   .project h3 { font-size: 15px; font-weight: 500; }
-  .project .year { color: var(--muted); }
+  .project .year { color: var(--muted); font-weight: 400; }
   .project p { margin-top: 6px; }
   .project .stats { color: var(--muted); }
-  .project a { display: inline-block; margin-top: 12px; }
+  .project .read { display: inline-block; margin-top: 12px; }
   .project .credit { color: var(--muted); font-size: 13px; margin-top: 4px; }
-  .project .credit a { display: inline; margin-top: 0; }
 
-  /* waveform behind the header */
-  #wave {
-    position: absolute; top: 0; left: 0;
-    pointer-events: none;
-    z-index: 0;
-  }
-  main { position: relative; z-index: 1; }
-  .avatar { position: relative; box-shadow: 0 0 0 6px var(--bg); }
-
-  footer { margin-top: 80px; color: var(--muted); font-size: 13px; }
+  footer { margin-top: 64px; color: var(--muted); font-size: 13px; }
 
   @media (max-width: 480px) {
     main { padding-top: 64px; }
-    summary { grid-template-columns: 4.5rem 1fr auto; gap: 12px; }
+    .row, summary { grid-template-columns: 4.5rem 1fr 1rem; gap: 12px; }
     .details { padding-left: calc(4.5rem + 12px); }
     .project { grid-template-columns: 120px 1fr; gap: 16px; }
   }
@@ -164,24 +162,24 @@
   <header>
     <div class="avatar"><img src="images/profile.jpg" alt="alastaire balin"></div>
     <h1>alastaire balin</h1>
-    <p class="headline">marketing assistant co-op @ LabCentral</p>
-    <p class="bio">cs &amp; marketing student @ Northeastern University.<br>
+    <p class="headline">marketing assistant co-op @ labcentral</p>
+    <p class="bio">cs &amp; marketing student @ northeastern university.<br>
       running and dj’ing when i’m not working.<br>
       building community through marketing.</p>
     <nav class="links" aria-label="links">
-      <a href="mailto:balinalastaire26@gmail.com">email</a>
-      <a href="https://www.linkedin.com/in/alastaire-balin/" target="_blank" rel="noopener">linkedin</a>
-      <a href="https://www.instagram.com/al4stur/" target="_blank" rel="noopener">instagram</a>
-      <a href="alastaire-balin-resume.pdf" target="_blank" rel="noopener">resume</a>
+      <a class="icon" href="mailto:balinalastaire26@gmail.com" title="email"><i class="fa-regular fa-envelope" aria-hidden="true"></i><span class="sr-only">email</span></a>
+      <a class="icon" href="https://www.linkedin.com/in/alastaire-balin/" target="_blank" rel="noopener" title="linkedin"><i class="fa-brands fa-linkedin" aria-hidden="true"></i><span class="sr-only">linkedin</span></a>
+      <a class="icon" href="https://www.instagram.com/al4stur/" target="_blank" rel="noopener" title="instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span class="sr-only">instagram</span></a>
+      <a class="resume" href="alastaire-balin-resume.pdf" target="_blank" rel="noopener">resume</a>
     </nav>
   </header>
 
   <section>
-    <h2>present</h2>
+    <h2>experience</h2>
     <ul class="rows">
       <li>
         <details>
-          <summary><span class="when"><span class="dot" aria-label="current"></span></span><span>marketing assistant co-op @ LabCentral</span><span class="toggle" aria-hidden="true">+</span></summary>
+          <summary><span class="when">present</span><span>marketing assistant co-op @ labcentral</span><span class="toggle" aria-hidden="true">+</span></summary>
           <ul class="details">
             <li>run social campaigns spotlighting biotech startups and the people building them.</li>
             <li>plan the content calendar and use performance data to grow reach.</li>
@@ -189,15 +187,9 @@
           </ul>
         </details>
       </li>
-    </ul>
-  </section>
-
-  <section class="tight">
-    <h2>past</h2>
-    <ul class="rows">
       <li>
         <details>
-          <summary><span class="when">2026</span><span>marketing &amp; comms co-op @ Boston University</span><span class="toggle" aria-hidden="true">+</span></summary>
+          <summary><span class="when">2026</span><span>marketing &amp; comms co-op @ boston university</span><span class="toggle" aria-hidden="true">+</span></summary>
           <ul class="details">
             <li>wrote and designed content for 9 student-facing departments, for a campus of 30,000+.</li>
             <li>weekly posts across instagram, linkedin and email: 50k+ views a month.</li>
@@ -207,7 +199,7 @@
       </li>
       <li>
         <details>
-          <summary><span class="when">2024–26</span><span>brand and marketing lead @ FirstByte</span><span class="toggle" aria-hidden="true">+</span></summary>
+          <summary><span class="when">2024–26</span><span>brand and marketing lead @ firstbyte</span><span class="toggle" aria-hidden="true">+</span></summary>
           <ul class="details">
             <li>led a 4-person team marketing free cs education across greater boston.</li>
             <li>designed campaigns in canva and figma averaging 1,500+ views a post.</li>
@@ -219,14 +211,21 @@
   </section>
 
   <section>
+    <h2>education</h2>
+    <ul class="rows">
+      <li class="row"><span class="when">2024–28</span><span>b.s. computer science &amp; business administration (marketing) @ northeastern university</span><span></span></li>
+    </ul>
+  </section>
+
+  <section>
     <h2>projects</h2>
     <div class="project">
       <img src="images/performative-person-contest.jpg" alt="alastaire hosting the performative person contest with a megaphone on boston common.">
       <div>
         <h3>performative person contest <span class="year">2025</span></h3>
-        <p>founded and hosted boston’s first and only performative person contest, in partnership with IKONICCO.</p>
+        <p>founded and hosted boston’s first and only performative person contest, in partnership with ikonicco.</p>
         <p class="stats">200+ attendees, 35k+ instagram views.</p>
-        <a href="https://huntnewsnu.com/88480/city/metro/boston-opens-doors-to-the-ultimate-performer-with-performative-person-contest/" target="_blank" rel="noopener">read the huntington news story</a>
+        <a class="read" href="https://huntnewsnu.com/88480/city/metro/boston-opens-doors-to-the-ultimate-performer-with-performative-person-contest/" target="_blank" rel="noopener">read the huntington news story</a>
         <p class="credit">photo: <a href="https://www.linkedin.com/in/linh-tran-60111b1a3/" target="_blank" rel="noopener">jenny tran</a> / <a href="https://huntnewsnu.com/" target="_blank" rel="noopener">the huntington news</a></p>
       </div>
     </div>
@@ -241,7 +240,6 @@
   const ctx = canvas.getContext('2d');
   const avatar = document.querySelector('.avatar');
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const dark = window.matchMedia('(prefers-color-scheme: dark)');
   const STEP = 4;          // px between points on the line
   const REACH = 110;       // how close (vertically) the cursor must be to touch the wave
   let W = 0, H = 0, mid = 0, colors = {}, running = true, raf = null;
@@ -354,7 +352,6 @@
   }).observe(canvas);
 
   window.addEventListener('resize', () => { size(); if (still.matches) draw(4000); });
-  dark.addEventListener('change', () => { readColors(); if (still.matches) draw(4000); });
   still.addEventListener('change', start);
 
   readColors(); size(); start();
