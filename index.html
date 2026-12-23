@@ -133,6 +133,14 @@
   }
   .details li { padding: 0.125rem 0; }
 
+  /* each company in its own colors (lightened so they read on the dark page) */
+  .co { color: var(--brand, inherit); }
+  .brand details[open] .toggle { color: var(--brand); }
+  .brand summary:hover .toggle { color: var(--brand); }
+  .brand .work figcaption a, .brand .work-more a { text-decoration-color: var(--brand); }
+  .brand .work figcaption a:hover, .brand .work-more a:hover { color: var(--brand); }
+  .brand .work-open:focus-visible { outline-color: var(--brand); }
+
   /* work samples inside a role */
   .work {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem;
@@ -244,9 +252,9 @@
   <section>
     <h2>experience</h2>
     <ul class="rows">
-      <li>
+      <li class="brand" style="--brand: #e47035;">
         <details>
-          <summary><span class="when">present</span><span>marketing assistant co-op @ labcentral</span><span class="toggle" aria-hidden="true">+</span></summary>
+          <summary><span class="when">present</span><span>marketing assistant co-op @ <span class="co">labcentral</span></span><span class="toggle" aria-hidden="true">+</span></summary>
           <ul class="details">
             <li>run social campaigns spotlighting biotech startups and the people building them.</li>
             <li>plan the content calendar and use performance data to grow reach.</li>
@@ -254,9 +262,9 @@
           </ul>
         </details>
       </li>
-      <li>
+      <li class="brand" style="--brand: #f0504f;">
         <details>
-          <summary><span class="when">2026</span><span>marketing &amp; comms co-op @ boston university</span><span class="toggle" aria-hidden="true">+</span></summary>
+          <summary><span class="when">2026</span><span>marketing &amp; comms co-op @ <span class="co">boston university</span></span><span class="toggle" aria-hidden="true">+</span></summary>
           <ul class="details">
             <li>wrote and designed content for 9 student-facing departments, for a campus of 30,000+.</li>
             <li>weekly posts across instagram, linkedin and email: 50k+ views a month.</li>
@@ -285,9 +293,9 @@
           <p class="work-more"><a href="https://www.instagram.com/bostonu_dos/" target="_blank" rel="noopener">more on @bostonu_dos</a></p>
         </details>
       </li>
-      <li>
+      <li class="brand" style="--brand: #7fbf8f;">
         <details>
-          <summary><span class="when">2024–26</span><span>brand and marketing lead @ firstbyte</span><span class="toggle" aria-hidden="true">+</span></summary>
+          <summary><span class="when">2024–26</span><span>brand and marketing lead @ <span class="co">firstbyte</span></span><span class="toggle" aria-hidden="true">+</span></summary>
           <ul class="details">
             <li>led a 4-person team marketing free cs education across greater boston.</li>
             <li>designed campaigns in canva and figma averaging 1,500+ views a post.</li>
